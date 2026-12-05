@@ -31,5 +31,16 @@ class LoginAcmeBankTest {
         assertEquals("ACME Bank - Login", driver.getTitle());
     }
 
-    // ---- siguiente escenario ----
+    @Test
+    @Order(1)
+    void escenario1_loginExitoso() {
+        driver.navigate().refresh();
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        assertTrue(mensaje.contains("Bienvenido, admin"));
+    }
+
+
 }
