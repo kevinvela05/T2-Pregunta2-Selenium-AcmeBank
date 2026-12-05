@@ -62,4 +62,9 @@ class LoginAcmeBankTest {
         assertTrue(mensaje.contains("Todos los campos son obligatorios"));
     }
 
+    @AfterAll
+    static void cerrarSesion() {
+        driver.quit();
+    }
+
 }
